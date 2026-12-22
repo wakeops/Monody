@@ -333,3 +333,7 @@ other breaks paging silently.
 - `release.yml` on pushing a `v*.*.*` tag: restore, build, test, then build and push the
   image to `ghcr.io/<repo>` (tags `x.y.z`, `x.y`, `latest`) and create a GitHub release
   with generated notes.
+- `dependabot-auto-merge.yml` runs when Build & Test is requested for a Dependabot PR: it
+  turns on auto-merge (squash) and approves the PR, so it merges once `build` and `docker`
+  pass. It triggers on `workflow_run`, so it runs from the copy on `main` and isn't listed as a
+  check on PRs; renaming the Build & Test workflow means updating its trigger.
